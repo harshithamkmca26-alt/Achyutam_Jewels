@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Achyutam Jewels</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Georgia,serif}
+body{background:#fffaf0;color:#2b2110}
+nav{background:#1f1608;color:#f5d67b;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+nav h1{font-size:26px;letter-spacing:1px}
+nav a{color:#fff;text-decoration:none;margin-left:22px;font-family:Arial}
+.hero{text-align:center;padding:90px 20px;background:radial-gradient(circle at top,#8a6d1f,#241806 70%);color:#fff}
+.hero h2{font-size:54px;color:#f5d67b;margin-bottom:14px}
+.hero p{font-family:Arial;font-size:18px;margin-bottom:28px}
+.btn{background:linear-gradient(#e6c65c,#b8911f);color:#fff;border:none;padding:13px 28px;border-radius:30px;font-size:16px;cursor:pointer;font-family:Arial;font-weight:bold}
+.btn:hover{opacity:.9}
+.section{padding:65px 5%;text-align:center}
+.section h2{font-size:40px;color:#8a6d1f}
+.section p{font-family:Arial;margin-top:8px;color:#666}
+#search{display:block;margin:26px auto 0;padding:13px 22px;width:min(340px,90%);border-radius:30px;border:2px solid #c9a227;font-size:16px;outline:none}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;max-width:1100px;margin:38px auto 0}
+.card{background:#fff;padding:28px 20px;border-radius:20px;box-shadow:0 8px 25px #0001;border:1px solid #f0dfae}
+.icon{font-size:72px}
+.card h3{margin:14px 0 8px;font-size:22px}
+.price{font-family:Arial;font-weight:bold;font-size:18px;margin-bottom:18px;color:#8a6d1f}
+#cartBox{position:fixed;top:82px;right:20px;background:#8a6d1f;color:#fff;padding:11px 18px;border-radius:25px;font-family:Arial;font-weight:bold;z-index:20;box-shadow:0 5px 15px #0003}
+#checkout{position:fixed;bottom:22px;right:22px;background:#25D366;color:#fff;border:none;padding:15px 24px;border-radius:30px;font-family:Arial;font-weight:bold;cursor:pointer;z-index:20;box-shadow:0 5px 15px #0003}
+footer{background:#1f1608;color:#fff;text-align:center;padding:30px;font-family:Arial}
+</style>
+</head>
+<body>
+
+<nav>
+<h1>✨ Achyutam Jewels</h1>
+<div><a href="#">Home</a><a href="#collection">Collection</a><a href="#contact">Contact</a></div>
+</nav>
+
+<div id="cartBox">🛒 Cart: 0 | ₹0</div>
+
+<section class="hero">
+<h2>Achyutam Jewels</h2>
+<p><i>Life's one journey. Accessorize it well./i></p>
+<a href="https://wa.me/917483326023"><button class="btn">Chat on WhatsApp</button></a>
+</section>
+
+<section class="section" id="collection">
+<h2>Our Collection</h2>
+<input id="search" placeholder="Search products...">
+<div class="products" id="products"></div>
+</section>
+
+<button id="checkout">Checkout on WhatsApp</button>
+
+<footer id="contact">
+<p>© 2026 Achyutam Jewels</p>
+<p>Bengaluru, Karnataka</p>
+</footer>
+
+<script>
+const products =[
+{img:'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600&q=80', name:'Gold Plated Ring', price:550},
+{img:'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&q=80', name:'Gold Plated Necklace', price:1800},
+{img:'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&q=80', name:'Gold Plated Bangles', price:899},
+{img:'https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=600&q=80', name:'Gold Plated Chain', price:1500},
+{img:'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&q=80', name:'AD Stone Ring', price:499},
+{img:'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=600&q=80', name:'Gold Plated Earrings', price:800}
+];
+
+let totalItems = 0;
+let totalPrice = 0;
+const box = document.getElementById('products');
+const cartBox = document.getElementById('cartBox');
+
+function showProducts(list){
+  box.innerHTML = '';
+  list.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `<img src="${item.img}" style="width:100%;height:200px;object-fit:cover;border-radius:10px;"><h3>${item.name}</h3><div class="price">₹${item.price.toLocaleString('en-IN')}</div>`;
+    const btn = document.createElement('button');
+    btn.className = 'btn';
+    btn.innerText = 'Add to Cart';
+    btn.onclick = () => {
+      totalItems++;
+      totalPrice += item.price;
+      cartBox.innerText = `🛒 Cart: ${totalItems} | ₹${totalPrice.toLocaleString('en-IN')}`;
+      btn.innerText = 'Added ✓';
+    };
+    card.appendChild(btn);
+    box.appendChild(card);
+  });
+}
+
+showProducts(products);
+
+document.getElementById('search').oninput = function(){
+  const value = this.value.toLowerCase();
+  showProducts(products.filter(item => item.name.toLowerCase().includes(value)));
+};
+
+document.getElementById('checkout').onclick = function(){
+  if(totalItems === 0){
+    alert('Your cart is empty');
+    return;
+  }
+  const message = `Hello Achyutam Jewels, I want to order ${totalItems} items. Total: ₹${totalPrice.toLocaleString('en-IN')}`;
+  window.open('https://wa.me/917483326023?text=' + encodeURIComponent(message));
+};
+</script>
+
+</body><section style="background:#111;color:white;text-align:center;padding:40px 20px;margin-top:40px;">
+<h2 style="color:gold;">Visit Achyutam Jewels</h2>
+<p>📍 #05, Peenya 2nd Stage, Bengaluru - 560058</p>
+<p>🕙 Monday to Saturday: 10 AM - 11 PM</p>
+<p>❌ Sunday: Closed</p>
+</section>
+</html>
